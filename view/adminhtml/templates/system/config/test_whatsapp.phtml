@@ -1,0 +1,47 @@
+<?php
+/**
+ * @var \WebSupportDesk\OrderWhatsapp\Block\Adminhtml\System\Config\TestWhatsApp $block
+ */
+$htmlId = $block->escapeHtmlAttr((string)$block->getData('html_id'));
+$buttonId = $htmlId . '_button';
+$resultId = $htmlId . '_result';
+$ajaxUrl = $block->escapeUrl((string)$block->getData('ajax_url'));
+?>
+<div class="wsd-orderwhatsapp-test">
+    <button type="button" class="action-default scalable" id="<?= $buttonId ?>">
+        <span><?= $block->escapeHtml((string)$block->getData('button_label')) ?></span>
+    </button>
+    <div class="wsd-orderwhatsapp-test__result" id="<?= $resultId ?>"></div>
+</div>
+<script>
+require(['jquery'], function ($) {
+    'use strict';
+    $('#<?= /* @noEscape */ $buttonId ?>').on('click', function () {
+        var $result = $('#<?= /* @noEscape */ $resultId ?>');
+        $result.text('<?= $block->escapeJs(__('Testing…')) ?>').css('color', '');
+        var url = '<?= /* @noEscape */ $ajaxUrl ?>';
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('store')) {
+            url += (url.indexOf('?') === -1 ? '?' : '&') + 'store=' + encodeURIComponent(params.get('store'));
+        }
+        if (params.get('website')) {
+            url += (url.indexOf('?') === -1 ? '?' : '&') + 'website=' + encodeURIComponent(params.get('website'));
+        }
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            showLoader: true
+        }).done(function (data) {
+            var ok = data && data.success;
+            var msg = (data && data.message) ? data.message : '';
+            var code = data && data.http_status ? ' (HTTP ' + data.http_status + ')' : '';
+            var detail = (data && data.detail) ? '\n' + data.detail : '';
+            var hint = (data && data.hint) ? '\n\n' + data.hint : '';
+            $result.text(msg + code + detail + hint).css('color', ok ? '#006400' : '#c00808').css('white-space', 'pre-wrap');
+        }).fail(function () {
+            $result.text('<?= $block->escapeJs(__('Request failed.')) ?>').css('color', '#c00808');
+        });
+    });
+});
+</script>

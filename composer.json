@@ -1,0 +1,24 @@
+{
+    "name": "websupportdesk/module-order-whatsapp",
+    "description": "Magento 2 module: WhatsApp (Cloud API) message when an order is placed (billing phone)",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Redouan Hajjari",
+            "email": "redouanhajjari@gmail.com"
+        }
+    ],
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "WebSupportDesk\\OrderWhatsapp\\": ""
+        }
+    }
+}

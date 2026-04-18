@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="websupportdesk" translate="label" sortOrder="400">
+            <label>WebSupportDesk</label>
+        </tab>
+        <section id="websupportdesk_orderwhatsapp" translate="label" sortOrder="25"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Order WhatsApp</label>
+            <tab>websupportdesk</tab>
+            <resource>WebSupportDesk_OrderWhatsapp::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable order WhatsApp</label>
+                    <comment>Master switch: when enabled, messages are sent per the Who receives settings below after an order is placed.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="default_phone_prefix" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Default country prefix (E.164)</label>
+                    <comment>Used when the phone number has no + prefix (e.g. +31 for Netherlands).</comment>
+                    <validate>validate-no-html-tags</validate>
+                </field>
+                <field id="message_template" translate="label comment" type="textarea" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Message template</label>
+                    <comment>Placeholders: {{increment_id}}, {{grand_total}}, {{customer_name}}, {{store_name}}, {{shipping_address}}, {{shipping_method}}, {{items_lines}} (one line per item: 1x Name (SKU)).</comment>
+                    <validate>validate-no-html-tags</validate>
+                </field>
+            </group>
+            <group id="recipients" translate="label" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Who receives the WhatsApp</label>
+                <field id="notify_shop_enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable shop / staff number(s)</label>
+                    <comment>Send the order message to the comma-separated number(s) below.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="shop_phone_numbers" translate="label comment" type="textarea" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Shop / staff phone number(s)</label>
+                    <comment>Separate with commas. Same prefix rules as for customers (e.g. +31612345678, 0612345678). Used only when Enable shop / staff number(s) is Yes.</comment>
+                    <validate>validate-no-html-tags</validate>
+                </field>
+                <field id="notify_customer_enabled" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Send to customer (billing phone)</label>
+                    <comment>Also send to the telephone number on the order billing address.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="whatsapp" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>WhatsApp Cloud API (Meta)</label>
+                <comment>Do NOT use App ID or App Secret from Settings → Basic: those are not the Graph API token. In the left menu open WhatsApp → API setup (or Getting started). There you find Phone number ID and a Temporary access token for testing.</comment>
+                <field id="graph_api_version" translate="label comment" type="text" sortOrder="5"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Graph API version</label>
+                    <comment>Must match your Graph URL (e.g. v25.0 if your curl uses /v25.0/). Wrong version can cause API errors.</comment>
+                    <validate>validate-no-html-tags</validate>
+                </field>
+                <field id="phone_number_id" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Phone number ID</label>
+                    <comment>From Meta: WhatsApp → API Setup (numeric ID of your business phone number).</comment>
+                    <validate>validate-no-html-tags</validate>
+                </field>
+                <field id="access_token" translate="label comment" type="obscure" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Permanent access token</label>
+                    <comment>From WhatsApp → API setup (long string). Not App Secret. If you had 401 with correct curl: clear this field, paste the token again, Save (encrypted storage was removed so Meta receives the exact string). Restrict admin access to config.</comment>
+                </field>
+                <field id="test_recipient" translate="label comment" type="text" sortOrder="25"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Test recipient number</label>
+                    <comment>Optional if you already set Shop/staff number(s): test uses that first number when this field is empty. Otherwise same as curl "to" (e.g. 31628594337). POST /messages + hello_world. Save before Test.</comment>
+                    <validate>validate-no-html-tags</validate>
+                </field>
+                <field id="test_connection" translate="button_label" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label/>
+                    <button_label>Test WhatsApp API connection</button_label>
+                    <frontend_model>WebSupportDesk\OrderWhatsapp\Block\Adminhtml\System\Config\TestWhatsApp</frontend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

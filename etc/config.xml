@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <websupportdesk_orderwhatsapp>
+            <general>
+                <enabled>0</enabled>
+                <message_template>Order {{increment_id}}
+
+Verzenden naar:
+{{shipping_address}}
+
+{{shipping_method}}
+
+{{items_lines}}
+
+Totaal: {{grand_total}}</message_template>
+                <default_phone_prefix>+31</default_phone_prefix>
+            </general>
+            <recipients>
+                <notify_shop_enabled>0</notify_shop_enabled>
+                <shop_phone_numbers/>
+                <notify_customer_enabled>1</notify_customer_enabled>
+            </recipients>
+            <whatsapp>
+                <graph_api_version>v25.0</graph_api_version>
+                <phone_number_id>1116617468191318</phone_number_id>
+                <test_recipient>31628594337</test_recipient>
+            </whatsapp>
+        </websupportdesk_orderwhatsapp>
+    </default>
+</config>
