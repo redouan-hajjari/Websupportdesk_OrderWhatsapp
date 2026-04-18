@@ -40,6 +40,14 @@ Zoek in `var/log/system.log` op `WebSupportDesk_OrderWhatsapp` voor traceerregel
 
 Beperk admin-toegang tot configuratie. Het access token is gevoelig; roteer het bij lekken en plak nooit tokens in tickets of git.
 
+### Donatie
+
+Vind je deze module handig? Een vrijwillige bijdrage wordt gewaardeerd.
+
+- **IBAN:** `NL12 BUNQ 2150 2834 33`
+- **Tenaamstelling:** `R.Hajjari`
+- **Contact:** [redouanhajjari@gmail.com](mailto:redouanhajjari@gmail.com?subject=Donatie%20WebSupportDesk_OrderWhatsapp)
+
 ---
 
 ## English
@@ -77,6 +85,14 @@ Search `var/log/system.log` for `WebSupportDesk_OrderWhatsapp` to see trace line
 ### Security
 
 Restrict admin access to this configuration. Treat the access token as secret; rotate it if exposed and never commit or paste tokens into tickets or repositories.
+
+### Donation
+
+If you find this module useful, a voluntary contribution is appreciated.
+
+- **IBAN:** `NL12 BUNQ 2150 2834 33`
+- **Account holder:** `R.Hajjari`
+- **Contact:** [redouanhajjari@gmail.com](mailto:redouanhajjari@gmail.com?subject=Donation%20WebSupportDesk_OrderWhatsapp)
 
 ---
 
