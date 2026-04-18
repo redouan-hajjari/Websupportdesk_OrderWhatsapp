@@ -96,4 +96,4 @@ If you find this module useful, a voluntary contribution is appreciated.
 
 ---
 
-Package: `websupportdesk/module-order-whatsapp` · License: OSL-3.0 / AFL-3.0
+Package: `websupportdesk/module-order-whatsapp` · License: OSL-3.0 / AFL-3.0 · Source: [github.com/redouan-hajjari/Websupportdesk_OrderWhatsapp](https://github.com/redouan-hajjari/Websupportdesk_OrderWhatsapp)

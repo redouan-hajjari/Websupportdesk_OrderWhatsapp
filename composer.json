@@ -13,6 +13,7 @@
         "OSL-3.0",
         "AFL-3.0"
     ],
+    "homepage": "https://github.com/redouan-hajjari/Websupportdesk_OrderWhatsapp",
     "autoload": {
         "files": [
             "registration.php"
